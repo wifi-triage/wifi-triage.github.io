@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find out why Wi-Fi can feel slow even with a strong signal. Check gateway latency, retries, DNS, and the wider connection path on Windows.">
+  <meta name="theme-color" content="#0a1725">
+  <link rel="icon" type="image/png" href="../assets/wifi-triage-icon.png">
+  <link rel="canonical" href="https://wifi-triage.github.io/guides/slow-wifi.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Why Wi-Fi Feels Slow with a Strong Signal">
+  <meta property="og:description" content="Check gateway latency, retries, DNS, and the wider connection path instead of blaming signal strength alone.">
+  <meta property="og:url" content="https://wifi-triage.github.io/guides/slow-wifi.html">
+  <title>Why Wi-Fi Feels Slow with a Strong Signal | Wi-Fi Triage</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Why Wi-Fi can feel slow even with a strong signal",
+    "description": "Check gateway latency, retries, DNS, and the wider connection path instead of blaming signal strength alone.",
+    "author": { "@type": "Organization", "name": "AAMI" },
+    "publisher": { "@type": "Organization", "name": "AAMI" },
+    "datePublished": "2026-08-26",
+    "dateModified": "2026-08-26",
+    "mainEntityOfPage": "https://wifi-triage.github.io/guides/slow-wifi.html"
+  }
+  </script>
+  <link rel="stylesheet" href="../assets/guide.css">
+</head>
+<body>
+  <header class="site-header"><div class="wrap nav"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Wi-Fi Triage</span></a><a class="back" href="../index.html#guides">Back to guides <span aria-hidden="true">↗</span></a></div></header>
+  <main class="wrap"><article class="article">
+    <p class="breadcrumbs"><a href="../index.html">Wi-Fi Triage</a> / Guides / Slow Wi-Fi</p>
+    <p class="eyebrow">Guide 02 / Performance</p>
+    <h1>Why Wi-Fi can feel slow even with a strong signal</h1>
+    <p class="lead">Signal strength describes one part of the radio link. It does not measure congestion, retries, gateway delay, DNS time, Internet capacity, or application performance.</p>
+    <p class="updated">Updated 26 August 2026 · 5-minute read</p>
+
+    <section>
+      <h2>Separate the connection layers</h2>
+      <p>Begin with a Quick Check rather than running a speed test and guessing from one number. Check whether the device can reach its local gateway, resolve DNS, and reach the Internet. If the gateway is slow or unreachable, the issue is local. If the gateway is healthy but Internet access is slow, investigate beyond the Wi-Fi link.</p>
+      <ul>
+        <li><strong>Wi-Fi link:</strong> signal, band, channel, retries, and transmit failures.</li>
+        <li><strong>Local path:</strong> adapter, IP configuration, gateway reachability, and latency.</li>
+        <li><strong>Internet path:</strong> DNS resolution, upstream congestion, and the service being used.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Look for retries and latency, not just bars</h2>
+      <p>Use Live Test to monitor signal, gateway latency, retry-affected samples, and transmit failures together. A strong signal with elevated retries can still produce poor performance. A clean local session with slow application traffic suggests the cause may be upstream or specific to the service.</p>
+      <p>Run the same short test near the access point and at the problem location. Compare the evidence, not just the displayed signal percentage.</p>
+    </section>
+
+    <section>
+      <h2>Check the RF environment for context</h2>
+      <p>An RF Environment scan can show nearby Wi-Fi networks, bands, channels, signal levels, and possible channel overlap. This can explain why a location behaves differently from another, especially when multiple nearby access points are active.</p>
+      <div class="note"><p><strong>Keep the claim precise:</strong> a Wi-Fi scan shows visible Wi-Fi advertisements and channel context. It is not a full spectrum measurement and cannot rule out every non-Wi-Fi source of interference.</p></div>
+    </section>
+
+    <section>
+      <h2>Build a repeatable comparison</h2>
+      <p>For a problem that comes and goes, use Full Investigation and mark the moment performance degrades. Review the saved session in History and compare it with a healthy session. A repeatable change in gateway latency, retries, BSSID, band, or WLAN state is more actionable than “it felt slow.”</p>
+    </section>
+
+    <div class="cta"><div><h2>Want a clearer answer than Wi-Fi bars?</h2><p>Use Wi-Fi Triage to check the full path and keep the evidence local.</p></div><a class="button" href="https://apps.microsoft.com/detail/9PH78CRHX7W9" target="_blank" rel="noopener">View in Microsoft Store ↗</a></div>
+  </article></main>
+  <footer><div class="wrap"><span>© 2026 AAMI · Wi-Fi Triage</span><span><a href="../privacy.html">Privacy policy</a> · <a href="mailto:wifitriage@outlook.com">Support</a></span></div></footer>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Understand what Wi-Fi channel overlap means, how to inspect it on Windows, and why an RF scan cannot prove every interference source.">
+  <meta name="theme-color" content="#0a1725">
+  <link rel="icon" type="image/png" href="../assets/wifi-triage-icon.png">
+  <link rel="canonical" href="https://wifi-triage.github.io/guides/channel-overlap.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="What Wi-Fi Channel Overlap Can—and Cannot—Tell You">
+  <meta property="og:description" content="Use nearby-network and channel context carefully when investigating Wi-Fi performance.">
+  <meta property="og:url" content="https://wifi-triage.github.io/guides/channel-overlap.html">
+  <title>What Wi-Fi Channel Overlap Can—and Cannot—Tell You | Wi-Fi Triage</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "What channel overlap can—and cannot—tell you",
+    "description": "Use nearby-network and channel context carefully when investigating Wi-Fi performance.",
+    "author": { "@type": "Organization", "name": "AAMI" },
+    "publisher": { "@type": "Organization", "name": "AAMI" },
+    "datePublished": "2026-08-26",
+    "dateModified": "2026-08-26",
+    "mainEntityOfPage": "https://wifi-triage.github.io/guides/channel-overlap.html"
+  }
+  </script>
+  <link rel="stylesheet" href="../assets/guide.css">
+</head>
+<body>
+  <header class="site-header"><div class="wrap nav"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Wi-Fi Triage</span></a><a class="back" href="../index.html#guides">Back to guides <span aria-hidden="true">↗</span></a></div></header>
+  <main class="wrap"><article class="article">
+    <p class="breadcrumbs"><a href="../index.html">Wi-Fi Triage</a> / Guides / Channel overlap</p>
+    <p class="eyebrow">Guide 03 / RF context</p>
+    <h1>What channel overlap can—and cannot—tell you</h1>
+    <p class="lead">A nearby-network scan is useful context for Wi-Fi troubleshooting. It is not a spectrum analyzer, and it cannot turn every performance problem into a channel problem.</p>
+    <p class="updated">Updated 26 August 2026 · 5-minute read</p>
+
+    <section>
+      <h2>What a Wi-Fi scan actually observes</h2>
+      <p>An RF Environment scan observes Wi-Fi advertisements that Windows can see at that moment. It can show visible SSIDs and BSSIDs, bands, channels, signal levels, and channel geometry around the connected network.</p>
+      <p>That information helps answer questions such as: “Are several nearby access points operating across the same channel area?” and “Does the connected network look different from the networks visible where the problem occurs?”</p>
+    </section>
+
+    <section>
+      <h2>Why overlap is only one clue</h2>
+      <p>Wi-Fi conditions change with time, location, client orientation, access-point behavior, and traffic. A scan is a snapshot. It may miss short events, hidden sources, non-Wi-Fi energy, upstream congestion, or an application problem.</p>
+      <ul>
+        <li>Visible networks do not show every source of radio energy.</li>
+        <li>A strong nearby network is not automatically causing the problem.</li>
+        <li>A clear-looking scan does not prove that the connection is healthy.</li>
+        <li>Channel geometry is useful context, not proof of root cause.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Compare the RF picture with client evidence</h2>
+      <p>Start with an RF Environment scan, then use Live Test or Full Investigation while the problem occurs. Compare channel context with signal changes, retries, transmit failures, gateway latency, BSSID changes, and Windows WLAN events.</p>
+      <p>If a channel change is being considered, collect a before-and-after comparison in the same location and under similar conditions. The goal is to learn whether the client experience changed, not simply to produce a different channel list.</p>
+    </section>
+
+    <section>
+      <h2>Use precise language in a support report</h2>
+      <p>A useful report can say that the scan observed overlapping Wi-Fi networks near the connected operating channel. It should avoid saying that the scan proved non-Wi-Fi interference or proved the root cause unless additional evidence supports that conclusion.</p>
+      <div class="note"><p><strong>Best practice:</strong> report what was observed, what changed during the test, and what remains unknown. That makes the next troubleshooting step easier.</p></div>
+    </section>
+
+    <div class="cta"><div><h2>Need channel context on a Windows PC?</h2><p>Wi-Fi Triage combines RF snapshots with connection evidence and local reports.</p></div><a class="button" href="https://apps.microsoft.com/detail/9PH78CRHX7W9" target="_blank" rel="noopener">View in Microsoft Store ↗</a></div>
+  </article></main>
+  <footer><div class="wrap"><span>© 2026 AAMI · Wi-Fi Triage</span><span><a href="../privacy.html">Privacy policy</a> · <a href="mailto:wifitriage@outlook.com">Support</a></span></div></footer>
+</body>
+</html>

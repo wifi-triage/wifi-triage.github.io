@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn how to investigate Wi-Fi disconnects on Windows by comparing signal, gateway reachability, retries, and WLAN events.">
+  <meta name="theme-color" content="#0a1725">
+  <link rel="icon" type="image/png" href="../assets/wifi-triage-icon.png">
+  <link rel="canonical" href="https://wifi-triage.github.io/guides/wifi-drops.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to Investigate Wi-Fi Disconnects on Windows">
+  <meta property="og:description" content="A practical way to separate signal changes, roaming, gateway reachability, and Windows WLAN events.">
+  <meta property="og:url" content="https://wifi-triage.github.io/guides/wifi-drops.html">
+  <title>How to Investigate Wi-Fi Disconnects on Windows | Wi-Fi Triage</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to investigate Wi-Fi that keeps disconnecting",
+    "description": "A practical way to separate signal changes, roaming, gateway reachability, and Windows WLAN events.",
+    "author": { "@type": "Organization", "name": "AAMI" },
+    "publisher": { "@type": "Organization", "name": "AAMI" },
+    "datePublished": "2026-08-26",
+    "dateModified": "2026-08-26",
+    "mainEntityOfPage": "https://wifi-triage.github.io/guides/wifi-drops.html"
+  }
+  </script>
+  <link rel="stylesheet" href="../assets/guide.css">
+</head>
+<body>
+  <header class="site-header"><div class="wrap nav"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Wi-Fi Triage</span></a><a class="back" href="../index.html#guides">Back to guides <span aria-hidden="true">↗</span></a></div></header>
+  <main class="wrap"><article class="article">
+    <p class="breadcrumbs"><a href="../index.html">Wi-Fi Triage</a> / Guides / Wi-Fi disconnects</p>
+    <p class="eyebrow">Guide 01 / Connection stability</p>
+    <h1>How to investigate Wi-Fi that keeps disconnecting</h1>
+    <p class="lead">A disconnect is an outcome, not a diagnosis. The useful question is what changed first: the client’s signal, its connection to the gateway, the radio link, or the Windows WLAN state.</p>
+    <p class="updated">Updated 26 August 2026 · 5-minute read</p>
+
+    <section>
+      <h2>Start by reproducing the problem</h2>
+      <p>Write down what “disconnecting” means in your case. Does the Wi-Fi icon disappear? Does the device stay connected while a video buffers? Can you reach the gateway but not the Internet? These are different failure paths, and a single signal-strength number will not separate them.</p>
+      <ol>
+        <li>Note the approximate time and what the device was doing.</li>
+        <li>Run a Quick Check while the connection is healthy.</li>
+        <li>Repeat the check during or immediately after the next interruption.</li>
+      </ol>
+      <div class="note"><p><strong>Useful distinction:</strong> a strong signal does not prove that the gateway, DNS, or Internet path is healthy. Test each layer separately.</p></div>
+    </section>
+
+    <section>
+      <h2>Watch the client while it happens</h2>
+      <p>Use a Live Test when the issue is intermittent. It can record signal, gateway latency, retry-affected samples, transmit failures, BSSID changes, and available Windows WLAN events over a short session.</p>
+      <p>Look for correlation rather than a dramatic-looking graph. A signal change that occurs at the same time as a BSSID change suggests roaming context. A stable signal with gateway latency or retry changes points to a different line of investigation. An unchanged client view means the problem may be above the local Wi-Fi link.</p>
+    </section>
+
+    <section>
+      <h2>Use Full Investigation for repeatable problems</h2>
+      <p>When the drop needs evidence for another person, run a Full Wi-Fi Investigation while the problem is occurring. It collects an RF baseline, monitors the client connection, collects post-test RF scans, and saves one investigation that can be reviewed later.</p>
+      <ul>
+        <li>Start before the issue is expected, if possible.</li>
+        <li>Mark the problem when it occurs instead of relying on memory.</li>
+        <li>Review the result and the underlying evidence separately.</li>
+        <li>Export a support report only when you choose to share it.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>What the evidence can tell you</h2>
+      <p>Wi-Fi Triage is designed to distinguish observation from interpretation. It can help show whether a client-side change, local reachability problem, RF context, or WLAN event was observed during a session. It should not claim a root cause when the available evidence does not support one.</p>
+      <p>If the issue continues after the evidence is collected, compare sessions taken in different locations, on different bands, or at different times. Consistent patterns are more useful than a single snapshot.</p>
+    </section>
+
+    <div class="cta"><div><h2>Need evidence from the next drop?</h2><p>Wi-Fi Triage is a local Windows app for checking and investigating difficult Wi-Fi problems.</p></div><a class="button" href="https://apps.microsoft.com/detail/9PH78CRHX7W9" target="_blank" rel="noopener">View in Microsoft Store ↗</a></div>
+  </article></main>
+  <footer><div class="wrap"><span>© 2026 AAMI · Wi-Fi Triage</span><span><a href="../privacy.html">Privacy policy</a> · <a href="mailto:wifitriage@outlook.com">Support</a></span></div></footer>
+</body>
+</html>

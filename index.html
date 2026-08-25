@@ -3,19 +3,40 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Wi-Fi Triage is a local Windows app for checking, troubleshooting, and understanding Wi-Fi problems with evidence you control.">
+  <meta name="description" content="Wi-Fi Triage is a Windows Wi-Fi troubleshooting app for checking connections, diagnosing drops, inspecting nearby networks, and saving local evidence.">
   <meta name="theme-color" content="#0a1725">
+  <link rel="icon" type="image/png" href="assets/wifi-triage-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://wifi-triage.github.io/">
-  <meta property="og:title" content="Wi-Fi Triage — see what your Wi-Fi is doing">
-  <meta property="og:description" content="Check a connection, investigate drops, inspect nearby networks, and save evidence on your Windows PC.">
+  <meta property="og:site_name" content="Wi-Fi Triage">
+  <meta property="og:title" content="Wi-Fi Triage: Wi-Fi Troubleshooting App for Windows">
+  <meta property="og:description" content="Check connections, diagnose Wi-Fi drops, inspect nearby networks, and save evidence on your Windows PC.">
   <meta property="og:image" content="https://wifi-triage.github.io/assets/screenshots/01-home.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Wi-Fi Triage — see what your Wi-Fi is doing">
+  <meta name="twitter:title" content="Wi-Fi Triage: Wi-Fi Troubleshooting App for Windows">
   <meta name="twitter:description" content="A local Windows app for clear, evidence-based Wi-Fi troubleshooting.">
   <meta name="twitter:image" content="https://wifi-triage.github.io/assets/screenshots/01-home.png">
   <link rel="canonical" href="https://wifi-triage.github.io/">
-  <title>Wi-Fi Triage | Clearer answers for difficult Wi-Fi</title>
+  <title>Wi-Fi Triage: Wi-Fi Troubleshooting App for Windows</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Wi-Fi Triage",
+    "description": "A Windows Wi-Fi troubleshooting app for checking connections, diagnosing drops, inspecting nearby networks, and saving local evidence.",
+    "operatingSystem": "Windows",
+    "applicationCategory": "UtilitiesApplication",
+    "url": "https://wifi-triage.github.io/",
+    "downloadUrl": "https://apps.microsoft.com/detail/9PH78CRHX7W9",
+    "publisher": { "@type": "Organization", "name": "AAMI" },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD",
+      "url": "https://apps.microsoft.com/detail/9PH78CRHX7W9"
+    }
+  }
+  </script>
   <style>
     :root {
       --ink: #0a1725;
@@ -142,6 +163,15 @@
     .shot figcaption strong { display: block; margin-bottom: 4px; }
     .shot figcaption span { color: var(--muted); font-size: .9rem; }
 
+    .guides { background: #f6f8f4; }
+    .guide-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .guide-card { display: flex; min-height: 230px; flex-direction: column; padding: 25px; border: 1px solid var(--line); border-radius: 20px; background: #fff; }
+    .guide-card .guide-label { margin-bottom: 26px; color: var(--blue); font-size: .78rem; font-weight: 850; letter-spacing: .08em; }
+    .guide-card h3 { margin-bottom: 9px; font-size: 1.18rem; letter-spacing: -.025em; }
+    .guide-card p { margin-bottom: 20px; color: var(--muted); font-size: .93rem; }
+    .guide-card a { margin-top: auto; color: var(--blue-dark); font-size: .9rem; font-weight: 750; text-decoration: none; }
+    .guide-card a:hover { text-decoration: underline; }
+
     .privacy { background: #fff; }
     .privacy-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 70px; align-items: start; }
     .privacy-intro h2 { margin-bottom: 15px; font-size: clamp(2.3rem, 4vw, 3.5rem); line-height: 1.02; letter-spacing: -.055em; }
@@ -184,7 +214,7 @@
       .signal-stat strong { font-size: .85rem; }
       .trust-items { grid-template-columns: 1fr; gap: 10px; padding: 18px 0; }
       section { padding: 76px 0; }
-      .feature-grid, .workflow-grid, .shot-grid, .privacy-list { grid-template-columns: 1fr; }
+      .feature-grid, .workflow-grid, .shot-grid, .guide-grid, .privacy-list { grid-template-columns: 1fr; }
       .feature { min-height: 0; }
       .showcase-head { display: block; }
       .showcase-head .button { margin-bottom: 28px; }
@@ -213,6 +243,7 @@
       <nav class="nav-links" aria-label="Main navigation">
         <a href="#features">What it does</a>
         <a href="#screenshots">See the app</a>
+        <a href="#guides">Guides</a>
         <a href="#privacy">Privacy</a>
       </nav>
       <a class="button button-primary button-small" href="ms-windows-store://pdp/?productid=9PH78CRHX7W9">Get the app <span aria-hidden="true">↗</span></a>
@@ -303,6 +334,21 @@
           <figure class="shot"><img src="assets/screenshots/02-troubleshoot.png" alt="Wi-Fi Triage troubleshoot screen showing Quick Check and Full Investigation" loading="lazy"><figcaption><strong>Choose the right depth.</strong><span>Quick Check for now; Full Investigation for repeatable problems.</span></figcaption></figure>
           <figure class="shot"><img src="assets/screenshots/03-rf-environment.png" alt="Wi-Fi Triage RF Environment screen showing nearby networks and channel context" loading="lazy"><figcaption><strong>Understand the RF environment.</strong><span>See nearby networks and channel context without claiming more than a scan can prove.</span></figcaption></figure>
           <figure class="shot"><img src="assets/screenshots/04-live-test.png" alt="Wi-Fi Triage Live Test screen showing signal history and connection evidence" loading="lazy"><figcaption><strong>Watch the connection over time.</strong><span>Track signal, gateway reachability, and client evidence in one session.</span></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="guides" id="guides">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Wi-Fi troubleshooting guides</p>
+          <h2>Learn what to check before you guess.</h2>
+          <p>Practical starting points for common Wi-Fi problems, with the right Wi-Fi Triage workflow when you need evidence.</p>
+        </div>
+        <div class="guide-grid">
+          <article class="guide-card"><span class="guide-label">GUIDE 01 / DROPS</span><h3>How to investigate Wi-Fi that keeps disconnecting</h3><p>Separate signal changes, roaming, gateway reachability, and Windows WLAN events.</p><a href="guides/wifi-drops.html">Read the guide <span aria-hidden="true">↗</span></a></article>
+          <article class="guide-card"><span class="guide-label">GUIDE 02 / SLOW WI-FI</span><h3>Why Wi-Fi can feel slow even with a strong signal</h3><p>Check the path from the client to the gateway before blaming signal strength alone.</p><a href="guides/slow-wifi.html">Read the guide <span aria-hidden="true">↗</span></a></article>
+          <article class="guide-card"><span class="guide-label">GUIDE 03 / CHANNELS</span><h3>What channel overlap can—and cannot—tell you</h3><p>Use an RF scan as context, not as proof of every possible interference source.</p><a href="guides/channel-overlap.html">Read the guide <span aria-hidden="true">↗</span></a></article>
         </div>
       </div>
     </section>
