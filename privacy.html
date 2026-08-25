@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Privacy policy for the Wi-Fi Triage Windows application.">
+  <meta name="theme-color" content="#0a1725">
+  <title>Wi-Fi Triage privacy policy</title>
+  <style>
+    :root { color: #0a1725; background: #f6f8f4; font-family: "Segoe UI", Inter, system-ui, sans-serif; line-height: 1.6; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header { border-bottom: 1px solid #d8e1df; background: rgba(246, 248, 244, .94); }
+    .wrap { width: min(960px, calc(100% - 36px)); margin: 0 auto; }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; color: #0a1725; font-weight: 800; text-decoration: none; }
+    .mark { width: 30px; height: 30px; display: inline-flex; align-items: end; justify-content: center; gap: 3px; padding: 6px; border-radius: 9px; background: #0a1725; }
+    .mark i { width: 3px; border-radius: 3px; background: #c8f36b; }
+    .mark i:nth-child(1) { height: 7px; }
+    .mark i:nth-child(2) { height: 12px; }
+    .mark i:nth-child(3) { height: 17px; }
+    .back { color: #055887; font-size: .92rem; font-weight: 700; text-decoration: none; }
+    .back:hover { text-decoration: underline; }
+    main { padding: 78px 0 100px; }
+    .intro { max-width: 720px; margin-bottom: 38px; }
+    .eyebrow { margin: 0 0 14px; color: #055887; font-size: .78rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    h1 { margin: 0 0 15px; font-size: clamp(2.7rem, 7vw, 5rem); line-height: 1; letter-spacing: -.07em; }
+    .updated { margin: 0; color: #5f6f7d; }
+    section { max-width: 760px; margin-top: 18px; padding: 26px 28px; border: 1px solid #d8e1df; border-radius: 18px; background: #fff; }
+    h2 { margin: 0 0 12px; font-size: 1.35rem; letter-spacing: -.03em; }
+    h3 { margin: 22px 0 7px; font-size: 1rem; }
+    p { margin: 0 0 13px; color: #40515f; }
+    p:last-child, ul:last-child { margin-bottom: 0; }
+    ul { margin: 0 0 13px; padding-left: 1.25rem; color: #40515f; }
+    li + li { margin-top: 6px; }
+    a { color: #055887; }
+    footer { padding: 24px 0 35px; color: #5f6f7d; font-size: .86rem; }
+    @media (max-width: 600px) { main { padding-top: 56px; } section { padding: 22px 20px; } .nav { min-height: 68px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Wi-Fi Triage</span></a>
+      <a class="back" href="index.html">Back to Wi-Fi Triage <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <p class="eyebrow">Privacy by default</p>
+      <h1>Wi-Fi Triage privacy policy</h1>
+      <p class="updated">Last updated: 23 August 2026</p>
+    </div>
+
+    <section aria-labelledby="overview-heading">
+      <h2 id="overview-heading">Overview</h2>
+      <p>Wi-Fi Triage is a local Windows diagnostic application. It does not send Wi-Fi scan data, saved investigations, or crash logs to an AAMI application service.</p>
+    </section>
+
+    <section aria-labelledby="data-heading">
+      <h2 id="data-heading">Data that the app reads</h2>
+      <p>The app can read the following data from Windows and the selected Wi-Fi adapter:</p>
+      <ul>
+        <li>the Wi-Fi network name (SSID) and access-point identifier (BSSID);</li>
+        <li>signal strength, channel, band, link rate, and adapter information;</li>
+        <li>nearby Wi-Fi network advertisements and Beacon information elements;</li>
+        <li>Wi-Fi driver counters and Windows WLAN events;</li>
+        <li>local IP, gateway, DNS, and connection-test results; and</li>
+        <li>app exception details when the app creates a local crash log.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="network-heading">
+      <h2 id="network-heading">Network checks</h2>
+      <p>A Quick Check or Full Investigation can test the local gateway, resolve <code>example.com</code>, and try a TCP connection to <code>1.1.1.1</code> on port 443. These checks send normal DNS, ICMP, or TCP network traffic. The app does not include saved Wi-Fi evidence in this traffic.</p>
+    </section>
+
+    <section aria-labelledby="storage-heading">
+      <h2 id="storage-heading">Storage and retention</h2>
+      <p>The app stores investigations as <code>.wifidiag</code> files in the current Windows user profile. Free keeps the five most recent app-managed investigations. Pro keeps unlimited app-managed investigation history. The app can also store crash logs in the current user profile.</p>
+      <p>The user can clear investigation History and local crash logs from Settings. This action does not delete files that the user exported to another folder.</p>
+    </section>
+
+    <section aria-labelledby="export-heading">
+      <h2 id="export-heading">Export and sharing</h2>
+      <p>The user can export an investigation or support report. An exported file can contain network identifiers and diagnostic evidence. The app does not upload an export automatically. The user controls where the file is saved and who receives it.</p>
+    </section>
+
+    <section aria-labelledby="purchase-heading">
+      <h2 id="purchase-heading">Purchases</h2>
+      <p>Microsoft Store processes the Wi-Fi Triage Pro purchase and license. AAMI does not receive or store payment-card details in this app.</p>
+    </section>
+
+    <section aria-labelledby="analytics-heading">
+      <h2 id="analytics-heading">Analytics and advertising</h2>
+      <p>This release does not include advertising, behavioral analytics, or an automatic crash-upload service.</p>
+    </section>
+
+    <section aria-labelledby="support-heading">
+      <h2 id="support-heading">Support</h2>
+      <p>For privacy or support questions, use the support email address shown on the <a href="https://apps.microsoft.com/detail/9PH78CRHX7W9">Wi-Fi Triage Microsoft Store listing</a>.</p>
+    </section>
+  </main>
+  <footer><div class="wrap">© 2026 AAMI · Wi-Fi Triage</div></footer>
+</body>
+</html>
