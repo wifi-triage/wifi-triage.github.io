@@ -3,65 +3,343 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Privacy policy for the Wi-Fi Triage Windows application.">
-  <title>Wi-Fi Triage Privacy Policy</title>
+  <meta name="description" content="Wi-Fi Triage is a local Windows app for checking, troubleshooting, and understanding Wi-Fi problems with evidence you control.">
+  <meta name="theme-color" content="#0a1725">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://wifi-triage.github.io/">
+  <meta property="og:title" content="Wi-Fi Triage — see what your Wi-Fi is doing">
+  <meta property="og:description" content="Check a connection, investigate drops, inspect nearby networks, and save evidence on your Windows PC.">
+  <meta property="og:image" content="https://wifi-triage.github.io/assets/screenshots/01-home.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Wi-Fi Triage — see what your Wi-Fi is doing">
+  <meta name="twitter:description" content="A local Windows app for clear, evidence-based Wi-Fi troubleshooting.">
+  <meta name="twitter:image" content="https://wifi-triage.github.io/assets/screenshots/01-home.png">
+  <link rel="canonical" href="https://wifi-triage.github.io/">
+  <title>Wi-Fi Triage | Clearer answers for difficult Wi-Fi</title>
   <style>
     :root {
-      color-scheme: light dark;
-      font-family: "Segoe UI", system-ui, sans-serif;
-      line-height: 1.6;
+      --ink: #0a1725;
+      --muted: #5f6f7d;
+      --paper: #f6f8f4;
+      --panel: #ffffff;
+      --line: #d8e1df;
+      --blue: #087ac1;
+      --blue-dark: #055887;
+      --mint: #dff5e5;
+      --lime: #c8f36b;
+      --sun: #ffe19b;
+      --shadow: 0 20px 60px rgba(8, 35, 50, .12);
+      font-family: "Segoe UI", Inter, system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      font-synthesis: none;
     }
 
-    body {
-      margin: 0;
-      background: Canvas;
-      color: CanvasText;
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); line-height: 1.55; }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    .wrap { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid rgba(216, 225, 223, .85);
+      background: rgba(246, 248, 244, .9);
+      backdrop-filter: blur(16px);
     }
 
-    main {
-      width: min(760px, calc(100% - 40px));
-      margin: 64px auto;
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 800; letter-spacing: -.02em; }
+    .brand-mark { width: 30px; height: 30px; display: inline-flex; align-items: end; justify-content: center; gap: 3px; padding: 6px; border-radius: 9px; background: var(--ink); }
+    .brand-mark i { width: 3px; border-radius: 3px; background: var(--lime); }
+    .brand-mark i:nth-child(1) { height: 7px; }
+    .brand-mark i:nth-child(2) { height: 12px; }
+    .brand-mark i:nth-child(3) { height: 17px; }
+    .nav-links { display: flex; align-items: center; gap: 26px; color: var(--muted); font-size: .92rem; }
+    .nav-links a { text-decoration: none; }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--blue); }
+
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 46px; padding: 0 18px; border: 1px solid transparent; border-radius: 999px; font-weight: 750; text-decoration: none; transition: transform .18s ease, background .18s ease, border-color .18s ease; }
+    .button:hover { transform: translateY(-2px); }
+    .button:focus-visible, a:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
+    .button-primary { color: #fff; background: var(--blue); box-shadow: 0 8px 18px rgba(8, 122, 193, .2); }
+    .button-primary:hover { background: var(--blue-dark); }
+    .button-light { color: var(--ink); background: var(--panel); border-color: var(--line); }
+    .button-light:hover { border-color: var(--blue); }
+    .button-small { min-height: 40px; padding-inline: 15px; font-size: .9rem; }
+
+    .hero { overflow: hidden; padding: 86px 0 92px; background: radial-gradient(circle at 89% 12%, rgba(200, 243, 107, .6), transparent 27%), linear-gradient(132deg, #f6f8f4 12%, #e8f3ef 100%); }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.03fr) minmax(360px, .97fr); align-items: center; gap: 74px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; margin: 0 0 20px; color: var(--blue-dark); font-size: .78rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 22px; height: 3px; border-radius: 2px; background: var(--blue); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 700px; margin-bottom: 22px; font-size: clamp(3.2rem, 7vw, 5.9rem); line-height: .98; letter-spacing: -.075em; }
+    .hero-copy { max-width: 620px; margin-bottom: 28px; color: var(--muted); font-size: 1.2rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 13px; margin-bottom: 22px; }
+    .store-note { color: var(--muted); font-size: .86rem; }
+    .store-note code { padding: 4px 7px; border-radius: 5px; color: var(--ink); background: rgba(255, 255, 255, .7); font-size: .78rem; }
+
+    .hero-card { position: relative; padding: 20px; border: 1px solid rgba(10, 23, 37, .12); border-radius: 28px; background: rgba(255, 255, 255, .72); box-shadow: var(--shadow); transform: rotate(1.5deg); }
+    .hero-card::before { content: ""; position: absolute; top: -18px; right: 34px; width: 78px; height: 34px; border-radius: 7px; background: var(--sun); transform: rotate(5deg); }
+    .window-bar { display: flex; align-items: center; justify-content: space-between; padding-bottom: 14px; color: var(--muted); font-size: .75rem; }
+    .window-dots { display: flex; gap: 5px; }
+    .window-dots i { width: 7px; height: 7px; border-radius: 50%; background: #bed0d1; }
+    .signal-panel { overflow: hidden; border-radius: 18px; background: var(--ink); color: #f9fff7; }
+    .signal-top { display: flex; align-items: center; justify-content: space-between; padding: 20px 20px 14px; }
+    .signal-top strong { font-size: 1.15rem; }
+    .status { display: inline-flex; align-items: center; gap: 7px; color: var(--lime); font-size: .78rem; font-weight: 700; }
+    .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 5px rgba(200, 243, 107, .12); }
+    .signal-graph { position: relative; height: 142px; padding: 24px 20px 14px; background: linear-gradient(180deg, rgba(255,255,255,.04), transparent); }
+    .signal-grid { position: absolute; inset: 20px; background: repeating-linear-gradient(0deg, transparent 0 29px, rgba(255,255,255,.1) 30px 31px), repeating-linear-gradient(90deg, transparent 0 52px, rgba(255,255,255,.07) 53px 54px); }
+    .signal-line { position: absolute; left: 20px; right: 20px; bottom: 43px; height: 58px; background: var(--lime); clip-path: polygon(0 71%, 10% 87%, 21% 56%, 31% 69%, 43% 28%, 53% 49%, 65% 14%, 75% 42%, 87% 6%, 100% 28%, 100% 34%, 87% 13%, 75% 49%, 65% 21%, 53% 57%, 43% 35%, 31% 76%, 21% 64%, 10% 95%, 0 78%); }
+    .signal-axis { position: absolute; left: 20px; right: 20px; bottom: 17px; display: flex; justify-content: space-between; color: #9eb1b7; font-size: .68rem; }
+    .signal-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(255,255,255,.13); }
+    .signal-stat { padding: 15px; background: #12273a; }
+    .signal-stat span { display: block; margin-bottom: 4px; color: #9eb1b7; font-size: .68rem; }
+    .signal-stat strong { font-size: 1rem; }
+
+    .trust-strip { border-bottom: 1px solid var(--line); background: #fff; }
+    .trust-items { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; padding: 21px 0; color: var(--muted); font-size: .9rem; }
+    .trust-item { display: flex; align-items: center; gap: 10px; }
+    .trust-item b { display: inline-grid; place-items: center; width: 27px; height: 27px; border-radius: 50%; color: var(--blue-dark); background: var(--mint); font-size: .8rem; }
+
+    section { padding: 110px 0; }
+    .section-heading { max-width: 680px; margin-bottom: 42px; }
+    .section-heading h2 { margin-bottom: 13px; font-size: clamp(2.3rem, 4vw, 3.5rem); line-height: 1.02; letter-spacing: -.055em; }
+    .section-heading p { margin-bottom: 0; color: var(--muted); font-size: 1.08rem; }
+    .features { background: #fff; }
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .feature { min-height: 215px; padding: 27px; border: 1px solid var(--line); border-radius: 20px; background: var(--paper); }
+    .feature:nth-child(2) { background: #ecf7f1; }
+    .feature:nth-child(3) { background: #fff6df; }
+    .feature:nth-child(4) { background: #edf3fb; }
+    .feature:nth-child(5) { background: #f2f0fa; }
+    .feature:nth-child(6) { background: #eff8e8; }
+    .feature-number { display: block; margin-bottom: 26px; color: var(--blue); font-weight: 850; font-size: .8rem; letter-spacing: .08em; }
+    .feature h3 { margin-bottom: 9px; font-size: 1.2rem; letter-spacing: -.025em; }
+    .feature p { margin-bottom: 0; color: var(--muted); font-size: .93rem; }
+
+    .workflow { background: var(--ink); color: #f8fff8; }
+    .workflow .section-heading p { color: #a9bac0; }
+    .workflow .eyebrow { color: var(--lime); }
+    .workflow .eyebrow::before { background: var(--lime); }
+    .workflow-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; border: 1px solid #294454; background: #294454; }
+    .workflow-step { min-height: 260px; padding: 28px; background: var(--ink); }
+    .workflow-step b { display: inline-grid; place-items: center; width: 42px; height: 42px; margin-bottom: 38px; border: 1px solid #537078; border-radius: 50%; color: var(--lime); }
+    .workflow-step h3 { margin-bottom: 9px; font-size: 1.25rem; }
+    .workflow-step p { margin-bottom: 0; color: #a9bac0; }
+
+    .showcase { background: #e8f0ec; }
+    .showcase-head { display: flex; align-items: end; justify-content: space-between; gap: 30px; }
+    .showcase-head .section-heading { margin-bottom: 42px; }
+    .shot-grid { display: grid; grid-template-columns: 1.12fr .88fr; gap: 18px; }
+    .shot { overflow: hidden; border: 1px solid var(--line); border-radius: 20px; background: var(--panel); box-shadow: 0 14px 30px rgba(8, 35, 50, .08); }
+    .shot img { width: 100%; height: auto; }
+    .shot figcaption { padding: 19px 21px 22px; }
+    .shot figcaption strong { display: block; margin-bottom: 4px; }
+    .shot figcaption span { color: var(--muted); font-size: .9rem; }
+
+    .privacy { background: #fff; }
+    .privacy-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 70px; align-items: start; }
+    .privacy-intro h2 { margin-bottom: 15px; font-size: clamp(2.3rem, 4vw, 3.5rem); line-height: 1.02; letter-spacing: -.055em; }
+    .privacy-intro p { color: var(--muted); }
+    .privacy-intro .button { margin-top: 10px; }
+    .privacy-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .privacy-card { padding: 22px; border: 1px solid var(--line); border-radius: 16px; }
+    .privacy-card h3 { margin-bottom: 7px; font-size: 1rem; }
+    .privacy-card p { margin-bottom: 0; color: var(--muted); font-size: .9rem; }
+
+    .download { padding: 92px 0; background: radial-gradient(circle at 20% 0%, rgba(200, 243, 107, .85), transparent 28%), var(--lime); }
+    .download-inner { display: flex; align-items: center; justify-content: space-between; gap: 40px; }
+    .download h2 { max-width: 600px; margin-bottom: 0; font-size: clamp(2.4rem, 4vw, 4rem); line-height: .98; letter-spacing: -.06em; }
+    .download-actions { flex: 0 0 auto; text-align: center; }
+    .download-actions .button { color: #fff; background: var(--ink); }
+    .download-actions .button:hover { background: var(--blue-dark); }
+    .download-actions small { display: block; margin-top: 10px; color: rgba(10, 23, 37, .7); font-size: .75rem; }
+
+    footer { padding: 35px 0 42px; color: var(--muted); font-size: .86rem; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 25px; }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a:hover { color: var(--blue); }
+
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+      .hero-card { max-width: 650px; }
+      .feature-grid { grid-template-columns: repeat(2, 1fr); }
+      .privacy-grid { grid-template-columns: 1fr; gap: 42px; }
     }
 
-    h1 {
-      margin-bottom: 0.25rem;
-      font-size: clamp(2rem, 6vw, 3rem);
-      line-height: 1.15;
+    @media (max-width: 650px) {
+      .wrap { width: min(100% - 28px, 1160px); }
+      .nav { min-height: 68px; }
+      .nav-links { display: none; }
+      .hero { padding: 62px 0 70px; }
+      h1 { font-size: clamp(3.1rem, 17vw, 4.8rem); }
+      .hero-copy { font-size: 1.05rem; }
+      .hero-card { padding: 12px; border-radius: 20px; }
+      .signal-stat { padding: 11px 9px; }
+      .signal-stat strong { font-size: .85rem; }
+      .trust-items { grid-template-columns: 1fr; gap: 10px; padding: 18px 0; }
+      section { padding: 76px 0; }
+      .feature-grid, .workflow-grid, .shot-grid, .privacy-list { grid-template-columns: 1fr; }
+      .feature { min-height: 0; }
+      .showcase-head { display: block; }
+      .showcase-head .button { margin-bottom: 28px; }
+      .download { padding: 70px 0; }
+      .download-inner, .footer-inner { display: block; }
+      .download-actions { margin-top: 28px; text-align: left; }
+      .download-actions small { text-align: left; }
+      footer { padding-bottom: 30px; }
+      .footer-links { margin-top: 15px; }
     }
 
-    .updated {
-      margin-top: 0;
-      color: GrayText;
-    }
-
-    section {
-      margin-top: 2rem;
-      padding: 1.5rem;
-      border: 1px solid color-mix(in srgb, CanvasText 18%, transparent);
-      border-radius: 12px;
-    }
-
-    a {
-      color: LinkText;
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .button { transition: none; }
+      .button:hover { transform: none; }
     }
   </style>
 </head>
 <body>
-  <main>
-    <h1>Wi-Fi Triage privacy policy</h1>
-    <p class="updated">Last updated: 23 August 2026</p>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="Wi-Fi Triage home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Wi-Fi Triage</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#features">What it does</a>
+        <a href="#screenshots">See the app</a>
+        <a href="#privacy">Privacy</a>
+      </nav>
+      <a class="button button-primary button-small" href="ms-windows-store://pdp/?productid=9PH78CRHX7W9">Get the app <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
 
-    <section aria-labelledby="policy-heading">
-      <h2 id="policy-heading">Privacy policy</h2>
-      <p>Wi-Fi Triage runs on the user's Windows device. It reads current and nearby Wi-Fi information, including network names, BSSID identifiers, signal values, channels, adapter details and connection information. The app uses this information to provide diagnostic results.</p>
-      <p>Investigation reports are stored locally on the user's device. Wi-Fi Triage does not send diagnostic reports to the developer, sell user data or use it for advertising.</p>
-      <p>Network checks can contact the user's configured gateway, DNS service and Internet endpoints to test connectivity. The user controls all report exports and sharing.</p>
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Wi-Fi clarity for Windows</p>
+          <h1>See what your Wi-Fi is doing.</h1>
+          <p class="hero-copy">Wi-Fi Triage helps you check a connection, investigate drops, inspect nearby networks, and save useful evidence—without turning every problem into a guessing game.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="ms-windows-store://pdp/?productid=9PH78CRHX7W9">Install from Microsoft Store <span aria-hidden="true">↗</span></a>
+            <a class="button button-light" href="https://apps.microsoft.com/detail/9PH78CRHX7W9" target="_blank" rel="noopener">View Store listing</a>
+          </div>
+          <div class="store-note">For Windows PCs · Store ID <code>9PH78CRHX7W9</code></div>
+        </div>
+        <div class="hero-card" aria-label="Illustration of a Wi-Fi connection report">
+          <div class="window-bar"><span>Wi-Fi Triage · Live Test</span><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <div class="signal-panel">
+            <div class="signal-top"><strong>Connection health</strong><span class="status">Monitoring</span></div>
+            <div class="signal-graph"><div class="signal-grid"></div><div class="signal-line"></div><div class="signal-axis"><span>0:00</span><span>0:15</span><span>0:30</span></div></div>
+            <div class="signal-stats">
+              <div class="signal-stat"><span>Signal</span><strong>-42 dBm</strong></div>
+              <div class="signal-stat"><span>Gateway</span><strong>4 ms</strong></div>
+              <div class="signal-stat"><span>Samples</span><strong>30 / 30</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section aria-labelledby="contact-heading">
-      <h2 id="contact-heading">Contact</h2>
-      <p>For privacy or support questions, email <a href="mailto:wifitriage@outlook.com">wifitriage@outlook.com</a>.</p>
+    <div class="trust-strip">
+      <div class="wrap trust-items">
+        <div class="trust-item"><b>01</b><span>Clear result first, technical detail when you need it</span></div>
+        <div class="trust-item"><b>02</b><span>Investigations and reports stay on your device</span></div>
+        <div class="trust-item"><b>03</b><span>Evidence you control, export, and share</span></div>
+      </div>
+    </div>
+
+    <section class="features" id="features">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">One app, different depths</p>
+          <h2>Start with the question you actually have.</h2>
+          <p>Whether you need a quick answer or a support-ready evidence package, Wi-Fi Triage keeps the path visible and the jargon optional.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature"><span class="feature-number">01 / QUICK CHECK</span><h3>Is Wi-Fi working now?</h3><p>Check the current connection, local gateway, DNS, and Internet reachability in a few seconds.</p></article>
+          <article class="feature"><span class="feature-number">02 / INVESTIGATE</span><h3>What happened during the problem?</h3><p>Run a guided Full Investigation for drops, freezes, roaming, and repeatable evidence.</p></article>
+          <article class="feature"><span class="feature-number">03 / SEE THE RF PICTURE</span><h3>What is around this network?</h3><p>Inspect visible networks, bands, channels, signal levels, and possible channel overlap.</p></article>
+          <article class="feature"><span class="feature-number">04 / MONITOR</span><h3>Does the connection change?</h3><p>Track signal, gateway latency, retry-affected samples, transmit failures, and WLAN events over time.</p></article>
+          <article class="feature"><span class="feature-number">05 / GO DEEPER</span><h3>What is the network advertising?</h3><p>Open Beacon Explorer to inspect retained Beacon and Probe Response information elements.</p></article>
+          <article class="feature"><span class="feature-number">06 / HAND OFF</span><h3>How do I explain it?</h3><p>Review saved investigations, timelines, RF replay, and exportable support reports.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="workflow">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">A calmer troubleshooting loop</p>
+          <h2>From “the Wi-Fi feels bad” to something you can act on.</h2>
+          <p>Wi-Fi Triage separates what it observed from what it inferred, so the next step stays grounded in evidence.</p>
+        </div>
+        <div class="workflow-grid">
+          <article class="workflow-step"><b>01</b><h3>Check</h3><p>Run a Quick Check to understand the current path from your PC to the gateway, DNS, and Internet.</p></article>
+          <article class="workflow-step"><b>02</b><h3>Capture</h3><p>When the issue needs more context, monitor the client and collect RF observations while it happens.</p></article>
+          <article class="workflow-step"><b>03</b><h3>Explain</h3><p>Review the evidence, save the investigation, and export a report when another person needs to help.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="showcase" id="screenshots">
+      <div class="wrap">
+        <div class="showcase-head">
+          <div class="section-heading">
+            <p class="eyebrow">Inside the app</p>
+            <h2>Useful at a glance. Detailed on demand.</h2>
+            <p>Designed for home users, first-line support, and Wi-Fi specialists who need the same evidence at different depths.</p>
+          </div>
+          <a class="button button-light" href="https://apps.microsoft.com/detail/9PH78CRHX7W9" target="_blank" rel="noopener">Open Microsoft Store</a>
+        </div>
+        <div class="shot-grid">
+          <figure class="shot"><img src="assets/screenshots/01-home.png" alt="Wi-Fi Triage home screen showing the current connection and task choices" loading="lazy"><figcaption><strong>See the current connection first.</strong><span>A clear starting point for the next troubleshooting step.</span></figcaption></figure>
+          <figure class="shot"><img src="assets/screenshots/02-troubleshoot.png" alt="Wi-Fi Triage troubleshoot screen showing Quick Check and Full Investigation" loading="lazy"><figcaption><strong>Choose the right depth.</strong><span>Quick Check for now; Full Investigation for repeatable problems.</span></figcaption></figure>
+          <figure class="shot"><img src="assets/screenshots/03-rf-environment.png" alt="Wi-Fi Triage RF Environment screen showing nearby networks and channel context" loading="lazy"><figcaption><strong>Understand the RF environment.</strong><span>See nearby networks and channel context without claiming more than a scan can prove.</span></figcaption></figure>
+          <figure class="shot"><img src="assets/screenshots/04-live-test.png" alt="Wi-Fi Triage Live Test screen showing signal history and connection evidence" loading="lazy"><figcaption><strong>Watch the connection over time.</strong><span>Track signal, gateway reachability, and client evidence in one session.</span></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="privacy" id="privacy">
+      <div class="wrap privacy-grid">
+        <div class="privacy-intro">
+          <p class="eyebrow">Private by default</p>
+          <h2>Your Wi-Fi data stays yours.</h2>
+          <p>Wi-Fi Triage works locally on your Windows device. It does not automatically upload Wi-Fi data, saved investigations, or support reports.</p>
+          <a class="button button-light" href="#privacy-details">Read the privacy details</a>
+        </div>
+        <div class="privacy-list" id="privacy-details">
+          <article class="privacy-card"><h3>Local storage</h3><p>Investigations and local crash logs stay in your Windows user profile. You can clear them from Settings.</p></article>
+          <article class="privacy-card"><h3>Your choice to export</h3><p>Reports are only exported when you choose to save them. You control where they go and who receives them.</p></article>
+          <article class="privacy-card"><h3>Normal network checks</h3><p>Checks can contact your gateway, DNS service, and Internet endpoints. Diagnostic evidence is not included in that traffic.</p></article>
+          <article class="privacy-card"><h3>No ads or tracking</h3><p>This release does not include advertising, behavioral analytics, or an automatic crash-upload service.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="download">
+      <div class="wrap download-inner">
+        <h2>Make the next Wi-Fi problem easier to explain.</h2>
+        <div class="download-actions">
+          <a class="button" href="ms-windows-store://pdp/?productid=9PH78CRHX7W9">Get Wi-Fi Triage <span aria-hidden="true">↗</span></a>
+          <small>Microsoft Store · Product ID 9PH78CRHX7W9</small>
+        </div>
+      </div>
     </section>
   </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div>© 2026 AAMI · Wi-Fi Triage</div>
+      <div class="footer-links"><a href="#privacy">Privacy</a><a href="mailto:wifitriage@outlook.com">Support</a><a href="https://apps.microsoft.com/detail/9PH78CRHX7W9" target="_blank" rel="noopener">Microsoft Store</a></div>
+    </div>
+  </footer>
 </body>
 </html>
